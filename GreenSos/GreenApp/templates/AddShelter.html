@@ -1,0 +1,112 @@
+{% load static %}
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<title>GreenSOS</title>
+<meta name="keywords" content="" />
+<meta name="Premium Series" content="" />
+<link href="{% static 'default.css' %}" rel="stylesheet" type="text/css" media="screen" />
+<script language="javascript">
+	function validate(formObj)
+	{
+	if(formObj.t1.value.length==0)
+	{
+	alert("Please Enter shelter name");
+	formObj.t1.focus();
+	return false;
+	}
+	if(formObj.t2.value.length==0)
+	{
+	alert("location must be enter");
+	formObj.t2.focus();
+	return false;
+	}
+	if(formObj.t3.value.length==0)
+	{
+	alert("Please enter available beds");
+	formObj.t3.focus();
+	return false;
+	}
+	return true;
+	}
+	</script>
+	<style>
+body {
+  background-image: url("{% static 'images/back.jpg' %}");
+}
+</style>
+</head>
+<body>
+<!-- start header -->
+<div id="header">
+	<div id="logo">
+		<h1><span><center>GreenSOS: A Secure and Sustainable Survivor Support System
+
+</center></span></h1>
+		
+	</div>
+	<div id="menu">
+		<ul>      
+     <li><a href="{% url 'AddVolunteer' %}"><font size="3" color="white">Add Volunteer</a></li>
+	<li><a href="{% url 'AddShelter' %}"><font size="3" color="white">Add Shelters</a></li>
+	 <li><a href="{% url 'ViewShelter' %}"><font size="3" color="white">View Shelters</a></li>
+	 <li><a href="{% url 'ViewDonation' %}"><font size="3" color="white">View Donations</a></li>
+	  <li><a href="{% url 'index' %}"><font size="3" color="white">Logout</a></li>
+   </ul>       
+		
+	</div>
+	
+</div>
+
+<div id="wrapper">
+	<!-- start page -->
+	<div id="page">
+		 <form name ="frm" method="post" action="AddShelterAction" onsubmit="return validate(this);">
+		<!-- start content -->
+		<div id="content">
+		<div class="flower"><center><img src="{% static 'images/tra.jpg' %}" alt="" width="600" height="200" /></center></div>
+			<br/><br/>
+			<div class="flower"><center><h1>
+			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			Add Shelter Details Screen<h1></div>
+			<br/>
+			
+			
+	{% csrf_token %}
+		
+			<center><font size="3" color="red">{{ data|safe }}</font></center>
+		
+			<table align="right">
+<tr><td><font size="3" color="black">Shelter&nbsp;Name</td><td><input type="text" name="t1" size="40"/></td></tr>
+<tr><td><font size="3" color="black">Shelter&nbsp;Address</td><td><input type="text" name="t2" size="50"/> 
+<tr><td><font size="3" color="black">Available&nbsp;Beds</td><td><input type="text" name="t3" size="15"/> 
+<tr><td><font size="3" color="black">NGO&nbsp;Score</td><td><select name="t4">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<select>
+</td></tr>
+<tr><td></td><td><input type="submit" value="Submit"></td>
+</td></tr></table>
+</form>
+			</table>
+			</center><br /><div class="post">
+				
+				<div class="entry">
+					
+				</div>
+			</div>
+		</div>
+		<!-- end content -->
+		<!-- start sidebars -->
+		
+		<!-- end sidebars -->
+		<div style="clear: both;">&nbsp;</div>
+	</div>
+	<!-- end page -->
+</div>
+</body>
+</html>
+
